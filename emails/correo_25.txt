@@ -1,0 +1,6 @@
+De: seguridad@bancoejemplo-verifica.test
+Asunto: Ultimo aviso: verifique su identidad
+
+Ultimo aviso. Es urgente que verifique su identidad o su tarjeta sera desactivada.
+
+Ingrese a http://bancoejemplo.verifica-ahora.test/identidad

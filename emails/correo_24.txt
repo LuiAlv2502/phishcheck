@@ -1,0 +1,8 @@
+De: facturacion@telcoejemplo.example
+Asunto: Su factura de diciembre
+
+Estimado cliente:
+
+Le informamos que su factura de diciembre ya fue emitida y se enviara a su domicilio. El vencimiento es el dia 20.
+
+TelcoEjemplo

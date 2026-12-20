@@ -1,0 +1,8 @@
+De: ti@empresaejemplo.test
+Asunto: Nueva intranet disponible
+
+Equipo,
+
+La nueva intranet ya esta disponible en http://192.0.2.10/intranet, accesible solo desde la red de la oficina.
+
+Departamento de TI

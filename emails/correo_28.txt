@@ -1,0 +1,10 @@
+De: seguridad@bancoejemplo-alerta.test
+Asunto: URGENTE: cuenta suspendida
+
+Estimado cliente:
+
+Su cuenta suspendida por actividad sospechosa. Debe verificar sus datos de inmediato o su cuenta sera cerrada en 24 horas.
+
+Ingrese aqui: http://192.0.2.15/bancoejemplo/login
+
+Equipo de Seguridad BancoEjemplo

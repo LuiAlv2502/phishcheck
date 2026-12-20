@@ -1,0 +1,8 @@
+De: alertas@bancoejemplo.seguridad-clientes.test
+Asunto: Cuenta suspendida - verifique su identidad
+
+Hemos detectado un acceso no autorizado y su cuenta suspendida temporalmente.
+
+Confirme su usuario y clave en: http://203.0.113.25/verificar
+
+Si no lo hace en 12 horas, su cuenta sera bloqueada.

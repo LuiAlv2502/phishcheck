@@ -1,0 +1,10 @@
+De: contabilidad@proveedorejemplo.example
+Asunto: Cambio de datos bancarios
+
+Hola,
+
+Cambiamos de banco. Para los proximos pagos, por favor usen esta cuenta:
+
+Cuenta 0000-1111-2222-3333, a nombre de ProveedorEjemplo S.A.
+
+Avisen cuando lo hayan actualizado en su sistema.

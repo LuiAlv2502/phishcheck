@@ -1,0 +1,6 @@
+De: soporte@nubeejemplo-soporte.test
+Asunto: Su almacenamiento esta lleno - accion inmediata
+
+Su cuenta de NubeEjemplo alcanzo el 100% de su espacio. Sus archivos seran eliminados si no actua de inmediato.
+
+Amplie su espacio gratis aqui: http://198.51.100.7/nube/ampliar

@@ -1,0 +1,8 @@
+De: pedidos@tiendaejemplo.example
+Asunto: Seguimiento de su pedido 48213
+
+Hola!
+
+Segui tu pedido en https://seguimiento.tiendaejemplo.example/48213
+
+Gracias por tu compra.

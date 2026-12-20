@@ -1,0 +1,8 @@
+De: notificaciones@bancoejemplo.test
+Asunto: Su resumen mensual esta disponible
+
+Estimado cliente:
+
+Su resumen de cuenta de diciembre ya esta disponible en la aplicacion. No necesita realizar ninguna accion.
+
+BancoEjemplo

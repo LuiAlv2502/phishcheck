@@ -1,0 +1,8 @@
+De: premios@sorteos-ejemplo.example
+Asunto: Participaste en un sorteo
+
+Hola,
+
+Quedaste inscripto en nuestro sorteo mensual. Para entregarte el premio, respondenos con tu direccion completa, telefono y numero de tarjeta.
+
+Equipo de Sorteos

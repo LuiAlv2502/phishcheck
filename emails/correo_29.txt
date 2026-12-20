@@ -1,0 +1,8 @@
+De: admin@empresaejemplo-rrhh.test
+Asunto: Urgente: actualice su contrasena hoy
+
+Su contrasena expira en 2 horas. Para no perder el acceso a su correo corporativo, actualicela urgente:
+
+http://empresaejemplo.clave-segura.test/actualizar
+
+Departamento de TI

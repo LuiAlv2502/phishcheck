@@ -1,0 +1,8 @@
+De: notificaciones@bancoejemplo.test
+Asunto: Consulte sus movimientos
+
+Hola,
+
+Podes consultar tus ultimos movimientos en https://www.bancoejemplo.test/cuenta cuando quieras.
+
+Equipo BancoEjemplo

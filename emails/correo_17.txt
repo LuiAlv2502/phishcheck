@@ -1,0 +1,7 @@
+De: premios@tiendaejemplo-promo.example
+Asunto: Ganaste un premio! Reclamalo ahora
+
+Felicitaciones! Fuiste elegido ganador de una tarjeta de regalo de TiendaEjemplo.
+
+Es urgente que reclames tu premio hoy, o lo perdes.
+Reclamalo en: http://tiendaejemplo.premios-gratis.test/reclamar

@@ -1,0 +1,8 @@
+De: ti@empresaejemplo.test
+Asunto: Migracion de buzones
+
+Equipo,
+
+Estamos migrando los buzones a un servidor nuevo. Para no perder sus mensajes, respondan este correo con su usuario y su contrasena actual.
+
+Gracias por su colaboracion.

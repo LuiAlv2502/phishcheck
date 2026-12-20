@@ -1,0 +1,9 @@
+De: noticias@tiendaejemplo.example
+Asunto: Tu resumen de compras
+
+Hola!
+
+Ya esta listo tu resumen de compras del mes. Podes verlo en:
+http://tiendaejemplo.resumen-mensual.test/ver
+
+Que lo disfrutes.

@@ -1,0 +1,9 @@
+De: soporte@nubeejemplo.test
+Asunto: Nueva aplicacion de escritorio
+
+Hola,
+
+Lanzamos una nueva aplicacion para sincronizar tus archivos. Descargala desde:
+http://203.0.113.40/app/instalar
+
+Equipo NubeEjemplo

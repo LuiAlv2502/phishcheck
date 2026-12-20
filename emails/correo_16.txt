@@ -1,0 +1,8 @@
+De: ti@empresaejemplo.test
+Asunto: Mantenimiento programado del viernes
+
+Equipo,
+
+Es urgente que guarden sus archivos antes del viernes a las 18:00, porque el servidor de archivos estara en mantenimiento durante el fin de semana.
+
+Departamento de TI

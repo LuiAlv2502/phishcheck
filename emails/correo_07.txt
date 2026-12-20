@@ -1,0 +1,6 @@
+De: facturacion@telcoejemplo-pagos.example
+Asunto: URGENTE: factura vencida, corte de servicio
+
+Su factura de TelcoEjemplo esta vencida. Su servicio sera cortado hoy mismo.
+
+Pague ahora para evitar el corte: http://telcoejemplo.pago-rapido.test/factura

@@ -1,0 +1,8 @@
+De: envios@correoejemplo-paquetes.test
+Asunto: Paquete retenido, actue ya
+
+Su paquete esta retenido en aduana. Debe pagar una tasa de envio de manera urgente.
+
+Pague aqui: http://192.0.2.88/paquete/tasa
+
+De lo contrario sera devuelto al remitente.

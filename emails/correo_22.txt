@@ -1,0 +1,8 @@
+De: info@congresoejemplo.example
+Asunto: Confirmacion de inscripcion a la charla
+
+Hola,
+
+Tu inscripcion a la charla "Introduccion a la automatizacion" quedo confirmada. Sera el 15 de enero a las 14:00.
+
+Te esperamos!
