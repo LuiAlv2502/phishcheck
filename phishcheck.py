@@ -1,6 +1,8 @@
 import logging
 from pathlib import Path
 
+from reglas import calcular_riesgo
+
 
 BASE_DIR = Path(__file__).resolve().parent
 LOG_FILE = BASE_DIR / "errores.log"
@@ -87,8 +89,19 @@ def leer_todos(carpeta: str | Path) -> tuple[list[dict[str, str]], int]:
 
 def main() -> None:
     correos, fallidos = leer_todos(BASE_DIR / "emails")
-    print(f"Correos leídos correctamente: {len(correos)}")
-    print(correos)
+    print(f"PhishCheck - {len(correos)} correos analizados")
+    print("ARCHIVO        PUNTOS  RIESGO  RAZONES")
+    conteos = {"ALTO": 0, "MEDIO": 0, "BAJO": 0}
+
+    for correo in correos:
+        puntaje, riesgo, razones = calcular_riesgo(correo)
+        conteos[riesgo] += 1
+        print(f"{correo['archivo']:<15} {puntaje:>6}  {riesgo:<5}  {razones}")
+
+    print(
+        f"Alto: {conteos['ALTO']} | Medio: {conteos['MEDIO']} | "
+        f"Bajo: {conteos['BAJO']}"
+    )
     print(f"Correos fallidos: {fallidos}")
 
 

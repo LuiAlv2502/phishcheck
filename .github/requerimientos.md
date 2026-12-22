@@ -19,7 +19,7 @@ Generador de ataques simulados → emails/ → PhishCheck (Python) → reporte.c
 | Componente | Rol |
 |---|---|
 | Generador | Ataca (genera correos sintéticos) |
-| Python (`phishcheck.py`) | Analiza |
+| Python (`phishcheck.py`, `reglas.py`) | Lee correos y aplica reglas |
 | UiPath | Opera y actúa |
 | Dashboard (`dashboard.py`) | Muestra |
 
@@ -28,12 +28,12 @@ Generador de ataques simulados → emails/ → PhishCheck (Python) → reporte.c
 | ID | Requerimiento | Estado |
 |---|---|---|
 | RF-01 | Leer todos los `.txt` de `emails/` (remitente, asunto, cuerpo). | [x] |
-| RF-02 | **Regla de urgencia (30 puntos):** frases como "urgente", "cuenta suspendida". | [ ] |
-| RF-03 | **Regla de enlaces (40 puntos):** direcciones IP o dominios que imitan a otros. | [ ] |
-| RF-04 | **Regla de remitente (30 puntos):** dominio fuera de la lista de confianza. | [ ] |
-| RF-05 | Calcular el nivel de riesgo: 0-29 **BAJO**, 30-59 **MEDIO**, 60-100 **ALTO**. | [ ] |
+| RF-02 | **Regla de urgencia (30 puntos):** frases como "urgente", "cuenta suspendida". | [x] |
+| RF-03 | **Regla de enlaces (40 puntos):** direcciones IP o dominios que imitan a otros. | [x] |
+| RF-04 | **Regla de remitente (30 puntos):** dominio fuera de la lista de confianza. | [x] |
+| RF-05 | Calcular el nivel de riesgo: 0-29 **BAJO**, 30-59 **MEDIO**, 60-100 **ALTO**. | [x] |
 | RF-06 | Generar `reporte.csv` con las columnas: archivo, puntaje, riesgo, razones. | [ ] |
-| RF-07 | Mostrar un resumen en consola. | [ ] |
+| RF-07 | Mostrar un resumen en consola. | [x] |
 | RF-08 | **Modo vigilancia:** revisar `emails/` cada pocos segundos y analizar solo los archivos nuevos. | [ ] |
 | RF-09 | **Cuarentena:** mover los correos de riesgo ALTO a `cuarentena/` (lo hace UiPath). | [ ] |
 | RF-10 | **Dashboard** con contadores, tabla, gráfico, lista de cuarentena y métricas de detección. | [ ] |
@@ -113,6 +113,7 @@ En una empresa real la acción podría ser abrir un ticket, avisar al equipo de 
 ```
 phishcheck/
 ├── phishcheck.py      # analizador, con modo vigilancia
+├── reglas.py          # reglas de detección y cálculo de riesgo
 ├── generador.py       # atacante simulado
 ├── dashboard.py       # frontend Streamlit
 ├── emails/            # correos entrantes
