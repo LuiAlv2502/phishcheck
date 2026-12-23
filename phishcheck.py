@@ -1,13 +1,20 @@
+# Se usan módulos estándar para escribir CSV, registrar errores y manejar rutas.
+import csv
 import logging
+from datetime import datetime
 from pathlib import Path
 
 from reglas import calcular_riesgo
 
 
+# Estas rutas apuntan a archivos dentro de la carpeta del proyecto.
 BASE_DIR = Path(__file__).resolve().parent
 LOG_FILE = BASE_DIR / "errores.log"
+CARPETA_REPORTES = BASE_DIR / "reportes"
+COLUMNAS_REPORTE = ["archivo", "puntaje", "riesgo", "razones"]
 
 
+# Lee un correo con encabezados De y Asunto, y devuelve sus partes en un diccionario.
 def leer_correo(ruta: str | Path) -> dict[str, str]:
     ruta = Path(ruta)
     contenido = ruta.read_text(encoding="utf-8")
@@ -15,6 +22,7 @@ def leer_correo(ruta: str | Path) -> dict[str, str]:
     if not contenido.strip():
         raise ValueError("el archivo está vacío")
 
+    # Se separan el remitente y el asunto del cuerpo usando la línea vacía como límite.
     remitente = None
     asunto = None
     cuerpo = []
@@ -52,6 +60,7 @@ def leer_correo(ruta: str | Path) -> dict[str, str]:
     }
 
 
+# Guarda en errores.log los archivos que no se pueden leer o tienen formato incorrecto.
 def registrar_error(ruta: Path, error: Exception) -> None:
     logger = logging.getLogger("phishcheck")
     logger.setLevel(logging.ERROR)
@@ -67,7 +76,8 @@ def registrar_error(ruta: Path, error: Exception) -> None:
     logger.error("%s: %s", ruta.name, error)
 
 
-def leer_todos(carpeta: str | Path) -> tuple[list[dict[str, str]], int]:
+# Lee todos los .txt de una carpeta y cuenta los que tienen errores.
+def leer_todos_los_correos(carpeta: str | Path) -> tuple[list[dict[str, str]], int]:
     carpeta = Path(carpeta)
     if not carpeta.exists():
         raise SystemExit(f"Error: no existe la carpeta de correos: {carpeta}")
@@ -87,16 +97,66 @@ def leer_todos(carpeta: str | Path) -> tuple[list[dict[str, str]], int]:
     return correos, fallidos
 
 
-def main() -> None:
-    correos, fallidos = leer_todos(BASE_DIR / "emails")
-    print(f"PhishCheck - {len(correos)} correos analizados")
-    print("ARCHIVO        PUNTOS  RIESGO  RAZONES")
-    conteos = {"ALTO": 0, "MEDIO": 0, "BAJO": 0}
+# Publica el reporte solo después de terminar de escribirlo.
+def _guardar_reporte(ruta: Path, resultados: list[dict[str, str]]) -> None:
+    temporal = ruta.with_suffix(".tmp")
+    creado = False
+    try:
+        with temporal.open("x", newline="", encoding="utf-8") as archivo_csv:
+            creado = True
+            escritor = csv.DictWriter(archivo_csv, fieldnames=COLUMNAS_REPORTE)
+            escritor.writeheader()
+            escritor.writerows(resultados)
+        temporal.rename(ruta)
+    finally:
+        if creado and temporal.exists():
+            temporal.unlink()
+
+
+# Analiza todo lo que hay en emails/ y crea un CSV nuevo con fecha y hora.
+def crear_reporte(
+    carpeta: str | Path = BASE_DIR / "emails",
+    carpeta_reportes: str | Path = CARPETA_REPORTES,
+) -> tuple[Path, list[dict[str, str]], int]:
+    carpeta_reportes = Path(carpeta_reportes)
+    carpeta_reportes.mkdir(parents=True, exist_ok=True)
+
+    correos, fallidos = leer_todos_los_correos(carpeta)
+    resultados = []
 
     for correo in correos:
         puntaje, riesgo, razones = calcular_riesgo(correo)
+        resultados.append(
+            {
+                "archivo": correo["archivo"],
+                "puntaje": str(puntaje),
+                "riesgo": riesgo,
+                "razones": razones,
+            }
+        )
+
+    nombre = datetime.now().strftime("reporte_%Y-%m-%d_%H-%M-%S-%f.csv")
+    ruta_reporte = carpeta_reportes / nombre
+    _guardar_reporte(ruta_reporte, resultados)
+    return ruta_reporte, resultados, fallidos
+
+
+# Crea el reporte y muestra en consola los resultados y el resumen por riesgo.
+def main() -> None:
+    ruta, resultados, fallidos = crear_reporte()
+    print(f"Reporte guardado en {ruta}")
+    print(f"PhishCheck - {len(resultados)} correos analizados")
+    print("ARCHIVO        PUNTOS  RIESGO  RAZONES")
+    conteos = {"ALTO": 0, "MEDIO": 0, "BAJO": 0}
+
+    for resultado in resultados:
+        puntaje = int(resultado["puntaje"])
+        riesgo = resultado["riesgo"]
         conteos[riesgo] += 1
-        print(f"{correo['archivo']:<15} {puntaje:>6}  {riesgo:<5}  {razones}")
+        print(
+            f"{resultado['archivo']:<15} {puntaje:>6}  "
+            f"{riesgo:<5}  {resultado['razones']}"
+        )
 
     print(
         f"Alto: {conteos['ALTO']} | Medio: {conteos['MEDIO']} | "
@@ -105,5 +165,6 @@ def main() -> None:
     print(f"Correos fallidos: {fallidos}")
 
 
+# Ejecuta el resumen solo al iniciar este archivo directamente.
 if __name__ == "__main__":
     main()

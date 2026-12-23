@@ -1,6 +1,8 @@
+# re permite encontrar frases, dominios e IPs dentro del texto del correo.
 import re
 
 
+# Frases que indican presión o urgencia, en español e inglés.
 FRASES_URGENCIA = [
     "urgente",
     "cuenta suspendida",
@@ -23,6 +25,7 @@ FRASES_URGENCIA = [
     "within 24 hours",
 ]
 
+# Dominios ficticios que se consideran confiables para este proyecto.
 DOMINIOS_CONFIABLES = {
     "tiendaejemplo.example",
     "empresaejemplo.test",
@@ -32,10 +35,12 @@ DOMINIOS_CONFIABLES = {
     "nubeejemplo.test",
 }
 
+# Patrones para extraer dominios de enlaces y reconocer direcciones IPv4.
 URL_RE = re.compile(r"https?://([a-z0-9.-]+)", re.IGNORECASE)
 IPV4_RE = re.compile(r"\d{1,3}(?:\.\d{1,3}){3}")
 
 
+# Suma 30 puntos si el asunto o el cuerpo contiene alguna frase de urgencia.
 def regla_urgencia(correo: dict[str, str]) -> tuple[int, str]:
     texto = f"{correo['asunto']} {correo['cuerpo']}".lower()
 
@@ -45,6 +50,7 @@ def regla_urgencia(correo: dict[str, str]) -> tuple[int, str]:
     return 0, ""
 
 
+# Verifica que una dirección tenga cuatro números y que cada uno esté entre 0 y 255.
 def _es_direccion_ipv4(host: str) -> bool:
     if not IPV4_RE.fullmatch(host):
         return False
@@ -52,6 +58,7 @@ def _es_direccion_ipv4(host: str) -> bool:
     return all(int(octeto) <= 255 for octeto in host.split("."))
 
 
+# Detecta nombres de dominio que usan una marca confiable sin ser ese dominio real.
 def _imita_dominio_confiable(host: str) -> bool:
     if any(
         host == dominio or host.endswith(f".{dominio}")
@@ -67,6 +74,7 @@ def _imita_dominio_confiable(host: str) -> bool:
     return False
 
 
+# Suma 40 puntos si un enlace usa una IP o imita un dominio confiable.
 def regla_enlace(correo: dict[str, str]) -> tuple[int, str]:
     texto = f"{correo['asunto']} {correo['cuerpo']}"
 
@@ -78,6 +86,7 @@ def regla_enlace(correo: dict[str, str]) -> tuple[int, str]:
     return 0, ""
 
 
+# Suma 30 puntos si el dominio del remitente no está en la lista confiable.
 def regla_remitente(correo: dict[str, str]) -> tuple[int, str]:
     remitente = correo["remitente"].strip().lower()
     if "@" not in remitente:
@@ -93,6 +102,7 @@ def regla_remitente(correo: dict[str, str]) -> tuple[int, str]:
     return 30, "remitente"
 
 
+# Combina las reglas y convierte el puntaje total en BAJO, MEDIO o ALTO.
 def calcular_riesgo(correo: dict[str, str]) -> tuple[int, str, str]:
     puntaje = 0
     razones = []

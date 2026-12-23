@@ -9,9 +9,9 @@ Ayuda a decidir **qué revisar primero (triage)**. No reemplaza una herramienta 
 ## 2. Arquitectura
 
 ```
-Generador de ataques simulados → emails/ → PhishCheck (Python) → reporte.csv
+Generador de ataques simulados → emails/ → PhishCheck (Python) → reportes/*.csv
                                                                      │
-                                          UiPath (mueve los ALTO a cuarentena/)
+                                          UiPath (ALTO a cuarentena/, el resto a procesados/)
                                                                      │
                                                        Dashboard (Streamlit)
 ```
@@ -19,7 +19,7 @@ Generador de ataques simulados → emails/ → PhishCheck (Python) → reporte.c
 | Componente | Rol |
 |---|---|
 | Generador | Ataca (genera correos sintéticos) |
-| Python (`phishcheck.py`, `reglas.py`) | Lee correos y aplica reglas |
+| Python (`phishcheck.py`, `reglas.py`, `reporte.py`) | Lee los correos de `emails/`, aplica reglas y genera un CSV por ejecución |
 | UiPath | Opera y actúa |
 | Dashboard (`dashboard.py`) | Muestra |
 
@@ -32,10 +32,10 @@ Generador de ataques simulados → emails/ → PhishCheck (Python) → reporte.c
 | RF-03 | **Regla de enlaces (40 puntos):** direcciones IP o dominios que imitan a otros. | [x] |
 | RF-04 | **Regla de remitente (30 puntos):** dominio fuera de la lista de confianza. | [x] |
 | RF-05 | Calcular el nivel de riesgo: 0-29 **BAJO**, 30-59 **MEDIO**, 60-100 **ALTO**. | [x] |
-| RF-06 | Generar `reporte.csv` con las columnas: archivo, puntaje, riesgo, razones. | [ ] |
+| RF-06 | Generar en cada ejecución un CSV fechado en `reportes/` con archivo, puntaje, riesgo y razones de todos los correos que están en `emails/`. | [x] |
 | RF-07 | Mostrar un resumen en consola. | [x] |
 | RF-08 | **Modo vigilancia:** revisar `emails/` cada pocos segundos y analizar solo los archivos nuevos. | [ ] |
-| RF-09 | **Cuarentena:** mover los correos de riesgo ALTO a `cuarentena/` (lo hace UiPath). | [ ] |
+| RF-09 | **Cuarentena:** mover los correos de riesgo ALTO a `cuarentena/` y los demás a `procesados/` (lo hace UiPath). | [ ] |
 | RF-10 | **Dashboard** con contadores, tabla, gráfico, lista de cuarentena y métricas de detección. | [ ] |
 
 ## 4. Requerimientos no funcionales
@@ -58,19 +58,19 @@ correo_02.txt      70  ALTO    enlace, remitente
 correo_03.txt      30  MEDIO   urgencia
 correo_04.txt       0  BAJO    -
 Alto: 2 | Medio: 1 | Bajo: 1
-Reporte guardado en reporte.csv
+Reporte guardado en reportes/reporte_FECHA_HORA.csv
 ```
 
 ## 6. Rol de UiPath (operador)
 
 UiPath **no analiza** (eso lo hace Python). Su flujo:
 
-1. **Invoke Process:** ejecuta `phishcheck.py` (FileName `python`, Arguments `phishcheck.py`, Working Directory = ruta del proyecto). Si no encuentra `python`, usar la ruta completa de `python.exe` (comando: `where python`).
-2. **Read CSV:** lee `reporte.csv` en una variable (DataTable).
+1. **Python Scope:** ejecuta `main()` de `reporte.py` con la carpeta del proyecto como Working Folder. Crea un CSV nuevo.
+2. **Read CSV:** lee el CSV más reciente de `reportes/` en una variable (DataTable).
 3. **For Each Row in Data Table:** recorre cada fila.
-4. **If** riesgo = "ALTO": **Move File** del correo de `emails/` a `cuarentena/`.
+4. **If** riesgo = "ALTO": **Move File** del correo de `emails/` a `cuarentena/`. **Else:** **Move File** a `procesados/`. Lo que no se mueva vuelve a aparecer en el siguiente CSV.
 5. **Log Message:** registra cada acción (ej. "correo_07.txt movido a cuarentena").
-6. **While + Delay (30-60 s):** repite el ciclo de forma continua.
+6. **While + Delay (30-60 s):** repite el ciclo de forma continua, sin ejecutar ciclos en paralelo.
 
 En una empresa real la acción podría ser abrir un ticket, avisar al equipo de seguridad o bloquear al remitente.
 
@@ -95,7 +95,7 @@ En una empresa real la acción podría ser abrir un ticket, avisar al equipo de 
 - Archivo: `dashboard.py` con Streamlit.
 - Instalar: `pip install streamlit`. Ejecutar: `streamlit run dashboard.py`.
 - Muestra: contadores (analizados, alto, medio, bajo), tabla con colores por riesgo y razones, gráfico de barras, lista de cuarentena y métricas de detección (usando `emails/results/etiquetas.csv`).
-- Se actualiza solo cada pocos segundos leyendo `reporte.csv`.
+- El dashboard aún debe adaptarse para leer el historial de `reportes/`.
 - **El proyecto base debe funcionar sin él.**
 
 ## 10. Tecnologías
@@ -114,13 +114,15 @@ En una empresa real la acción podría ser abrir un ticket, avisar al equipo de 
 phishcheck/
 ├── phishcheck.py      # analizador, con modo vigilancia
 ├── reglas.py          # reglas de detección y cálculo de riesgo
+├── reporte.py         # genera el reporte para UiPath
 ├── generador.py       # atacante simulado
 ├── dashboard.py       # frontend Streamlit
 ├── emails/            # correos entrantes
 │   └── results/
 │       └── etiquetas.csv  # etiqueta real de cada correo generado
 ├── cuarentena/        # correos ALTO aislados
-├── reporte.csv        # resultado del análisis
+├── procesados/        # correos MEDIO y BAJO ya revisados
+├── reportes/          # bitácora: un CSV fechado por ejecución
 ├── errores.log        # errores registrados
 ├── requerimientos.md  # este documento
 └── README.md
@@ -144,3 +146,9 @@ phishcheck/
 
 Se recorta en este orden: **1)** dashboard, **2)** generador con IA.
 Nunca se recorta el README ni el ensayo de la presentación.
+
+## Progreso
+
+- [x] Día 6: generar el reporte CSV y mostrar el resumen en consola.
+- What I did: I started learning UiPath and finished creating the report.
+- Problem I solved: I began addressing my lack of experience with UiPath.
