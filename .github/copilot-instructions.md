@@ -1,11 +1,6 @@
 # Instrucciones para Copilot – Proyecto PhishCheck
 
-Antes de trabajar, leé `requerimientos.md` (raíz del repo): ahí está qué se construye, la arquitectura y las reglas de seguridad. Este archivo dice cómo ayudar a la persona.
-
-## Quién es la persona
-- Estudiante de Computer Science/Tecnología, aprende Python desde lo básico y no ha usado UiPath.
-- Usa Windows (confirmar la primera vez) y VS Code. Tiene 3 horas por día.
-- Meta: llevar un proyecto terminado y demostrable a una reunión en Equifax el 5 o 6 de enero y explicarlo en inglés.
+Antes de trabajar, leé `.github/requerimientos.md`: ahí está qué se construye, la arquitectura y las reglas de seguridad. Este archivo dice cómo ayudar a la persona.
 
 ## Cómo responder
 - Siempre en español con voseo, simple y sin jerga innecesaria.

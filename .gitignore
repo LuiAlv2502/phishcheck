@@ -2,3 +2,10 @@ __pycache__/
 .env
 *.log
 venv/
+
+# Archivos que UiPath Studio genera solo
+uipath/.local/
+uipath/.tmh/
+
+# Instrucciones personales de Copilot (solo en esta computadora)
+.github/instructions/personal.instructions.md

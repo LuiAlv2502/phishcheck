@@ -85,7 +85,7 @@ En una empresa real la acción podría ser abrir un ticket, avisar al equipo de 
 
 ## 8. Simulación continua de ataques
 
-- `generador.py` crea cada 30-60 s un correo sintético en `emails/` y guarda su etiqueta real (phishing o legítimo) en `emails/results/etiquetas.csv`.
+- `generador.py` crea cada 30-60 s un correo sintético en `emails/` y guarda su etiqueta real (phishing o legítimo) en `pruebas/etiquetas.csv`.
 - **Modo plantillas:** combina frases y estructuras al azar (gratis; se construye primero).
 - **Modo IA:** llama a la API de Claude (requiere API key; cuesta centavos por cientos de correos).
 - **Métrica final:** corrida de 10 minutos con detectados, falsos positivos y falsos negativos.
@@ -94,7 +94,7 @@ En una empresa real la acción podría ser abrir un ticket, avisar al equipo de 
 
 - Archivo: `dashboard.py` con Streamlit.
 - Instalar: `pip install streamlit`. Ejecutar: `streamlit run dashboard.py`.
-- Muestra: contadores (analizados, alto, medio, bajo), tabla con colores por riesgo y razones, gráfico de barras, lista de cuarentena y métricas de detección (usando `emails/results/etiquetas.csv`).
+- Muestra: contadores (analizados, alto, medio, bajo), tabla con colores por riesgo y razones, gráfico de barras, lista de cuarentena y métricas de detección (usando `pruebas/etiquetas.csv`).
 - El dashboard aún debe adaptarse para leer el historial de `reportes/`.
 - **El proyecto base debe funcionar sin él.**
 
@@ -117,9 +117,10 @@ phishcheck/
 ├── reporte.py         # genera el reporte para UiPath
 ├── generador.py       # atacante simulado
 ├── dashboard.py       # frontend Streamlit
-├── emails/            # correos entrantes
-│   └── results/
-│       └── etiquetas.csv  # etiqueta real de cada correo generado
+├── emails/            # bandeja de entrada: solo lo pendiente
+├── pruebas/
+│   ├── correos/       # los 30 correos de la primera ronda
+│   └── etiquetas.csv  # etiqueta real de cada correo
 ├── cuarentena/        # correos ALTO aislados
 ├── procesados/        # correos MEDIO y BAJO ya revisados
 ├── reportes/          # bitácora: un CSV fechado por ejecución
