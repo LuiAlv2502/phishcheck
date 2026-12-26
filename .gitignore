@@ -8,4 +8,5 @@ uipath/.local/
 uipath/.tmh/
 
 # Instrucciones personales de Copilot (solo en esta computadora)
+.github/copilot-instructions.md
 .github/instructions/personal.instructions.md

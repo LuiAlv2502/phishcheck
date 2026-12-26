@@ -1,0 +1,2 @@
+# PhishCheck usa solo la libreria estandar de Python 3.10 o superior.
+# Por ahora no hay paquetes que instalar.

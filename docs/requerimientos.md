@@ -35,7 +35,7 @@ Generador de ataques simulados → emails/ → PhishCheck (Python) → reportes/
 | RF-06 | Generar en cada ejecución un CSV fechado en `reportes/` con archivo, puntaje, riesgo y razones de todos los correos que están en `emails/`. | [x] |
 | RF-07 | Mostrar un resumen en consola. | [x] |
 | RF-08 | **Modo vigilancia:** revisar `emails/` cada pocos segundos y analizar solo los archivos nuevos. | [ ] |
-| RF-09 | **Cuarentena:** mover los correos de riesgo ALTO a `cuarentena/` y los demás a `procesados/` (lo hace UiPath). | [ ] |
+| RF-09 | **Cuarentena:** mover los correos de riesgo ALTO a `cuarentena/` y los demás a `procesados/` (lo hace UiPath). | [x] |
 | RF-10 | **Dashboard** con contadores, tabla, gráfico, lista de cuarentena y métricas de detección. | [ ] |
 
 ## 4. Requerimientos no funcionales
@@ -69,8 +69,8 @@ UiPath **no analiza** (eso lo hace Python). Su flujo:
 2. **Read CSV:** lee el CSV más reciente de `reportes/` en una variable (DataTable).
 3. **For Each Row in Data Table:** recorre cada fila.
 4. **If** riesgo = "ALTO": **Move File** del correo de `emails/` a `cuarentena/`. **Else:** **Move File** a `procesados/`. Lo que no se mueva vuelve a aparecer en el siguiente CSV.
-5. **Log Message:** registra cada acción (ej. "correo_07.txt movido a cuarentena").
-6. **While + Delay (30-60 s):** repite el ciclo de forma continua, sin ejecutar ciclos en paralelo.
+5. **Log Message (pendiente):** registra cada acción (ej. "correo_07.txt movido a cuarentena").
+6. **While + Delay (30-60 s) (pendiente):** repite el ciclo de forma continua, sin ejecutar ciclos en paralelo.
 
 En una empresa real la acción podría ser abrir un ticket, avisar al equipo de seguridad o bloquear al remitente.
 
@@ -112,20 +112,26 @@ En una empresa real la acción podría ser abrir un ticket, avisar al equipo de 
 
 ```
 phishcheck/
-├── phishcheck.py      # analizador, con modo vigilancia
+├── phishcheck.py      # analizador (modo vigilancia: pendiente)
 ├── reglas.py          # reglas de detección y cálculo de riesgo
 ├── reporte.py         # genera el reporte para UiPath
-├── generador.py       # atacante simulado
-├── dashboard.py       # frontend Streamlit
+├── test_reglas.py     # pruebas de las reglas y de los resultados
+├── test_reportes.py   # pruebas de los reportes
+├── requirements.txt   # paquetes de Python (hoy, ninguno)
+├── generador.py       # atacante simulado (pendiente)
+├── dashboard.py       # frontend Streamlit (pendiente)
+├── docs/
+│   ├── requerimientos.md  # este documento
+│   └── salida.png     # captura para el README
 ├── emails/            # bandeja de entrada: solo lo pendiente
 ├── pruebas/
 │   ├── correos/       # los 30 correos de la primera ronda
 │   └── etiquetas.csv  # etiqueta real de cada correo
 ├── cuarentena/        # correos ALTO aislados
-├── procesados/        # correos MEDIO y BAJO ya revisados
+├── procesados/        # correos MEDIO y BAJO ya analizados
 ├── reportes/          # bitácora: un CSV fechado por ejecución
+├── uipath/            # flujo de UiPath
 ├── errores.log        # errores registrados
-├── requerimientos.md  # este documento
 └── README.md
 ```
 
@@ -142,14 +148,3 @@ phishcheck/
 - Analizar correos reales o conectarse a un servidor de correo.
 - Reemplazar una herramienta de seguridad profesional.
 - Bloquear remitentes o abrir tickets (se mencionan solo como mejora futura).
-
-## 14. Prioridad si hay retrasos
-
-Se recorta en este orden: **1)** dashboard, **2)** generador con IA.
-Nunca se recorta el README ni el ensayo de la presentación.
-
-## Progreso
-
-- [x] Día 6: generar el reporte CSV y mostrar el resumen en consola.
-- What I did: I started learning UiPath and finished creating the report.
-- Problem I solved: I began addressing my lack of experience with UiPath.

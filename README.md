@@ -11,13 +11,19 @@ Todos los correos son sintéticos: marcas ficticias y dominios `.test` o
 
 ## Instalación
 
-Necesitas Python 3.10 o superior. El proyecto usa solo la librería estándar, así
-que no hay `requirements.txt` ni nada que instalar con `pip`.
+Necesitas Python 3.10 o superior.
 
 ```powershell
 git clone https://github.com/LuiAlv2502/phishcheck.git
 cd phishcheck
+pip install -r requirements.txt
 ```
+
+Hoy el proyecto usa solo la librería estándar, así que `requirements.txt` no
+instala ningún paquete.
+
+El alcance y la arquitectura están en
+[docs/requerimientos.md](docs/requerimientos.md).
 
 ## Probarlo
 
@@ -114,7 +120,8 @@ análisis siguientes.
 3. Por cada fila, mover el correo fuera de `emails/`:
    - riesgo `ALTO`: a `cuarentena/`;
    - riesgo `MEDIO` o `BAJO`: a `procesados/`.
-4. Esperar el intervalo elegido y repetir, sin ejecutar dos ciclos a la vez.
+4. Pendiente: esperar el intervalo elegido y repetir, sin ejecutar dos ciclos a
+   la vez. Por ahora, cada ciclo se inicia a mano.
 
 Si UiPath falla a mitad de camino, los correos que no se movieron siguen en
 `emails/` y aparecen en el siguiente CSV. Cada correo necesita un nombre único
